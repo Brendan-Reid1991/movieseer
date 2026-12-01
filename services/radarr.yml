@@ -10,7 +10,7 @@ services:
       - "${RADARR_PORT}:7878"
     volumes:
       - ./config/radarr:/config
-      - ${MEDIA_PATH}:/media
+      - ${MEDIA_PATH}:/${MEDIA_MOUNT}
     depends_on:
        prowlarr:
         condition: service_healthy
