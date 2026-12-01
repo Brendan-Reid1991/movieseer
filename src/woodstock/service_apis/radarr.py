@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Literal, cast
+from collections import defaultdict
 
 from woodstock.config import RADARR_API_KEY, RADARR_URL
 
@@ -11,6 +12,7 @@ from .data_structures.radarr_models import (
     Movie,
     RadarrHistoryEntry,
     RadarrQueueEntry,
+    MovieHistoryEventType,
 )
 
 
@@ -58,7 +60,13 @@ class RadarrClient(_ApiKeyClient):
         )
         return [RadarrHistoryEntry.model_validate(r) for r in data["records"]]
 
-    async def movie(self, movie_id: int) -> Movie:
+    @property
+    async def library(self)->dict[int, Movie]:
+        """Get all movies in the library, indexed by their Radarr ID."""
+        library = await self._get("/movie")
+        return {entry["id"]: Movie.model_validate(entry) for entry in library}
+
+    async def movie_details(self, movie_id: int) -> Movie:
         """Fetch full details for a single movie by its Radarr ID."""
         data = await self._get(f"/movie/{movie_id}")
         return Movie.model_validate(data)
@@ -69,3 +77,24 @@ class RadarrClient(_ApiKeyClient):
             "list[object]", await self._get("/history/movie", params={"movieId": movie_id})
         )
         return [RadarrHistoryEntry.model_validate(r) for r in data]
+
+    async def summarise_history(
+        self,
+        page_length: int = 50,
+        sort_by: str = "date",
+        sort_order: Literal["asc", "desc"] = "desc",
+    ) -> tuple[tuple[Movie, list[MovieHistoryEventType]], ...]:
+        raw_data = await self.history(
+            page_length=page_length, sort_by=sort_by, sort_order=sort_order
+        )
+        events_per_id = summarise_events(raw_data)
+        movies: tuple[Movie, ...] = tuple([await self.movie_details(_id) for _id in events_per_id])
+        return tuple(zip(movies, events_per_id.values(), strict=True))
+
+
+def summarise_events(history: list[RadarrHistoryEntry]) -> dict[int, list[MovieHistoryEventType]]:
+    """Summarise the history by grouping events by movie_id."""
+    by_movie_id = defaultdict(list)
+    for entry in history:
+        by_movie_id[entry.movie_id].append(entry.event_type)
+    return by_movie_id

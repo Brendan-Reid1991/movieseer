@@ -1,24 +1,9 @@
 from __future__ import annotations
 from ._base import _CamelBase
-from datetime import datetime, timezone
+from datetime import datetime
 from enum import StrEnum, auto
 
-from pydantic import field_validator
-
 type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]
-type ContainerIdentifier = dict[str, str]
-
-
-class Network(_CamelBase):
-    id: str
-    name: str
-    created: datetime
-    containers: ContainerIdentifier
-
-    @field_validator("containers", mode="before")
-    @classmethod
-    def load_containers(cls, raw_containers: list[JsonValue]) -> ContainerIdentifier:
-        return {summary["Name"]: _id for _id, summary in raw_containers.items()}
 
 
 class ContainerStatus(StrEnum):
@@ -60,4 +45,4 @@ class ContainerState(_CamelBase):
 
     @property
     def uptime(self):
-        return datetime.now(self.started_at.tzinfo) - self.started_at            
+        return datetime.now(self.started_at.tzinfo) - self.started_at
