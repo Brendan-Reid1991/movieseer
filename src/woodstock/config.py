@@ -41,28 +41,28 @@ RADARR_API_KEY: str = os.getenv("RADARR_API_KEY", "")
 # Sonarr
 # ---------------------------------------------------------------------------
 
-SONARR_URL: str = os.getenv("SONARR_URL", "http://sonarr:8989")
+SONARR_URL: str = os.getenv("SONARR_URL", f"http://{HOST_IP}:8989")
 SONARR_API_KEY: str = os.getenv("SONARR_API_KEY", "")
 
 # ---------------------------------------------------------------------------
 # Prowlarr
 # ---------------------------------------------------------------------------
 
-PROWLARR_URL: str = os.getenv("PROWLARR_URL", "http://prowlarr:9696")
+PROWLARR_URL: str = os.getenv("PROWLARR_URL", f"http://{HOST_IP}:9696")
 PROWLARR_API_KEY: str = os.getenv("PROWLARR_API_KEY", "")
 
 # ---------------------------------------------------------------------------
 # SABnzbd
 # ---------------------------------------------------------------------------
 
-SABNZBD_URL: str = os.getenv("SABNZBD_URL", "http://sabnzbd:8085")
+SABNZBD_URL: str = os.getenv("SABNZBD_URL", f"http://{HOST_IP}:8085")
 SABNZBD_API_KEY: str = os.getenv("SABNZBD_API_KEY", "")
 
 # ---------------------------------------------------------------------------
 # Plex
 # ---------------------------------------------------------------------------
 
-PLEX_URL: str = os.getenv("PLEX_URL", "http://plex:32400")
+PLEX_URL: str = os.getenv("PLEX_URL", f"http://{HOST_IP}:32400")
 PLEX_TOKEN: str = os.getenv("PLEX_TOKEN", "")
 
 
