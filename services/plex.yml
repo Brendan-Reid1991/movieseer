@@ -7,13 +7,12 @@ services:
       - TZ=${TZ}
       - PLEX_UID=${PUID}
       - PLEX_GID=${PGID}
-      - ADVERTISE_IP=http://${HOST_IP}:${PLEX_PORT}/
-      - PLEX_CLAIM=${PLEX_CLAIM}
+      - ADVERTISE_IP=http://${MACHINE}.${TAILSCALE_SUBNET}:${PLEX_PORT}/
     ports:
       - "${PLEX_PORT}:32400"
     volumes:
       - ./config/plex:/config
-      - ${MEDIA_PATH}:/${MEDIA_MOUNT}
+      - "${MEDIA_PATH}:/${MEDIA_MOUNT:?}"
     depends_on:
        seerr:
         condition: service_healthy

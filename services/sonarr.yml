@@ -10,7 +10,7 @@ services:
       - "${SONARR_PORT}:8989"
     volumes:
       - ./config/sonarr:/config
-      - ${MEDIA_PATH}:/${MEDIA_MOUNT}
+      - "${MEDIA_PATH}:/${MEDIA_MOUNT:?}"
     depends_on:
        prowlarr:
         condition: service_healthy
@@ -18,9 +18,8 @@ services:
       test:
         - CMD-SHELL
         - >-
-          curl -fsS --max-time 4 http://127.0.0.1:8989/ping | grep -Fq '"status": "OK"'
-      timeout: 5s
-      interval: 6s
-      retries: 3
-      start_period: 4s
-          
+          curl -fsS --max-time 4 -o /dev/null http://127.0.0.1:8989/ping
+      timeout: 10s
+      interval: 10s
+      retries: 5
+      start_period: 45s

@@ -10,8 +10,8 @@ services:
       - "${SABNZBD_PORT}:8080"
     volumes:
       - ${SABNZBD_INCOMPLETE}:/incomplete
-      - ${MEDIA_PATH}:/${MEDIA_MOUNT}
-      - ./config/sabnzbd:/config    
+      - "${MEDIA_PATH}:/${MEDIA_MOUNT:?}"
+      - ./config/sabnzbd:/config
     depends_on:
        plex:
         condition: service_healthy
