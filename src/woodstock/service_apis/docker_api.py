@@ -1,7 +1,7 @@
 from docker import DockerClient
 from docker.context import ContextAPI
-from docker.models.networks import Network as DockerNetwork
 from docker.models.containers import Container as DockerContainer
+from docker.models.networks import Network as DockerNetwork
 
 from woodstock.service_apis.data_structures.docker_models import ContainerState
 
@@ -16,12 +16,16 @@ class DockerManager:
         self.client: DockerClient = DockerClient(base_url=HOST_URL)
         if not (networks := self.client.networks.list(names=[self.NETWORK])):
             raise ValueError("No active networks found!")
-        self.network_id: str = networks[0].id
+        self.network_id: str = networks[0].id or ""
         self.network: DockerNetwork = self.client.networks.get(self.network_id)
 
     @property
     def containers(self) -> dict[str, DockerContainer]:
-        return {container.name: container for container in self.network.containers}
+        return {
+            container.name: container
+            for container in self.network.containers
+            if container.name is not None
+        }
 
     def container_info(self, name: str) -> ContainerState:
         try:

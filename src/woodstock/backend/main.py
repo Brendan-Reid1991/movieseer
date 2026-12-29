@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from woodstock.backend.services import RadarrRouter, DockerRouter
+from woodstock.backend.services import DockerRouter, RadarrRouter
 
 app = FastAPI()
 

@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
-from woodstock.service_apis.radarr import RadarrClient
 from woodstock.service_apis.data_structures.radarr_models import Movie
+from woodstock.service_apis.radarr import RadarrClient
 
 router = APIRouter(prefix="/radarr", tags=["Radarr"])
 

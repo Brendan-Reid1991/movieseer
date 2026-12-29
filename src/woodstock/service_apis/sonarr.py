@@ -10,7 +10,7 @@ from .client_api import _ApiKeyClient, gateway
 from .data_structures.sonarr_models import Series, SonarrHistoryEntry, SonarrQueueEntry
 
 
-@gateway("/api/v3")
+@gateway("/sonarr/api/v3")
 class SonarrClient(_ApiKeyClient):
     """Sonarr API v3 client.
 
@@ -55,7 +55,13 @@ class SonarrClient(_ApiKeyClient):
         )
         return [SonarrHistoryEntry.model_validate(r) for r in data["records"]]
 
-    async def series(self, series_id: int) -> Series:
+    @property
+    async def library(self) -> dict[int, Series]:
+        """Get all movies in the library, indexed by their Radarr ID."""
+        library = await self._get("/series")
+        return {entry["id"]: Series.model_validate(entry) for entry in library}
+
+    async def series_details(self, series_id: int) -> Series:
         """Fetch full details for a single series by its Sonarr ID."""
         data = await self._get(f"/series/{series_id}")
         return Series.model_validate(data)

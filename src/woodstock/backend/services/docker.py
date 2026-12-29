@@ -1,6 +1,7 @@
 from fastapi import APIRouter
-from woodstock.service_apis.docker_api import DockerManager
+
 from woodstock.service_apis.data_structures.docker_models import ContainerState
+from woodstock.service_apis.docker_api import DockerManager
 
 router = APIRouter(prefix="/docker", tags=["Docker"])
 

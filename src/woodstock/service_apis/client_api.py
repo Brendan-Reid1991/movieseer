@@ -56,7 +56,7 @@ class _BaseClient:
         self,
         path: str,
         params: dict[str, str | int | bool] | None = None,
-    ) -> dict[str, object] | list[object]:
+    ) -> dict[str, object] | list[object] | None:
         """Issue a GET request and return the parsed JSON response."""
         r = await self._client.get(f"{self._API_PREFIX}{path}", params=params)
         r.raise_for_status()

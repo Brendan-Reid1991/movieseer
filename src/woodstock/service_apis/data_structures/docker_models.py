@@ -1,7 +1,9 @@
 from __future__ import annotations
-from ._base import _CamelBase
+
 from datetime import datetime
 from enum import StrEnum, auto
+
+from ._base import _CamelBase
 
 type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]
 
