@@ -91,8 +91,6 @@ in `services/movieseer.yml`.
 
 ## Service URLs
 
-> When accessing from another device (e.g. via Tailscale), replace `localhost` with
-> your `HOST_IP` value.
 
 | Service | URL |
 |---------|-----|
