@@ -9,3 +9,4 @@ test-data/
 .env.test
 *.pyc
 logs/*
+.python_version
